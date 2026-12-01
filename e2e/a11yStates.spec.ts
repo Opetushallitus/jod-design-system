@@ -81,6 +81,15 @@ const STATES: State[] = [
     },
   },
   {
+    name: 'Tag tooltip open on keyboard focus',
+    story: 'components-content-tag--selectable-with-tooltip-no-click-toggle',
+    open: async (page) => {
+      await page.keyboard.press('Tab');
+      // The tooltip is aria-hidden: the tag carries its text for screen readers.
+      await expect(page.locator('[role="tooltip"]')).toBeVisible();
+    },
+  },
+  {
     name: 'AiInfoButton tooltip open',
     story: 'components-buttons-aiinfobutton--with-component',
     open: async (page) => {
