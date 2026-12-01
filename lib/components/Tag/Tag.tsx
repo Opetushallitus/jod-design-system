@@ -1,8 +1,6 @@
 import { cx } from 'cva';
 
-import { Tooltip } from '../../components/Tooltip/Tooltip';
-import { TooltipContent } from '../../components/Tooltip/TooltipContent';
-import { TooltipTrigger } from '../../components/Tooltip/TooltipTrigger';
+import { LazyTooltip } from '../../components/Tooltip/LazyTooltip';
 import { cva } from '../../cva';
 import { JodAdd, JodClose } from '../../icons';
 
@@ -70,6 +68,8 @@ const containerClassNames = (sourceType: SourceType, variant: TagProps['variant'
     colorClasses[sourceType][variant === 'selectable' ? 'selectable' : 'default'][hollow ? 'hollow' : 'filled'],
   );
 
+const TOOLTIP_DELAY = { open: 500, close: 150 };
+
 /** Tags allow users to categorize content. They can represent keywords or people, and are grouped to describe an item or a search request. */
 export const Tag = ({
   label,
@@ -81,39 +81,40 @@ export const Tag = ({
   hollow = false,
   testId,
 }: TagProps) => {
+  // Pages can show hundreds of tags, so the tooltip is set up only while a tag is hovered or focused.
   return (
-    <Tooltip clickToToggle={false} delay={{ open: 500, close: 150 }}>
-      <TooltipTrigger asChild noAriaDescribedby noAriaExpanded>
-        {variant === 'presentation' ? (
-          <button type="button" className={containerClassNames(sourceType, variant, hollow)} data-testid={testId}>
-            <span className="ds:truncate ds:text-primary-gray ds:leading-5">{label}</span>
-            {screenReaderTooltip && <span className="ds:sr-only">{screenReaderTooltip}</span>}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={containerClassNames(sourceType, variant, hollow)}
-            onClick={onClick}
-            data-testid={testId}
-          >
-            <span className="ds:truncate ds:text-primary-gray ds:group-hover:underline ds:leading-5">{label}</span>
-            <span className="ds:pl-3 ds:text-button-md ds:text-primary-gray ds:leading-5" aria-hidden>
-              {variant === 'selectable' ? <JodAdd size={16} /> : <JodClose size={16} />}
-            </span>
-            {screenReaderTooltip && <span className="ds:sr-only">{screenReaderTooltip}</span>}
-          </button>
-        )}
-      </TooltipTrigger>
-      {tooltip && (
-        <TooltipContent>
+    <LazyTooltip
+      delay={TOOLTIP_DELAY}
+      content={
+        tooltip ? (
           <div className="ds:font-arial ds:text-white ds:leading-5 ds:text-card-label">
             <p className="ds:mb-2 ds:capitalize" aria-hidden>
               {label}
             </p>
             <p className="ds:font-normal">{tooltip}</p>
           </div>
-        </TooltipContent>
+        ) : undefined
+      }
+    >
+      {variant === 'presentation' ? (
+        <button type="button" className={containerClassNames(sourceType, variant, hollow)} data-testid={testId}>
+          <span className="ds:truncate ds:text-primary-gray ds:leading-5">{label}</span>
+          {screenReaderTooltip && <span className="ds:sr-only">{screenReaderTooltip}</span>}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className={containerClassNames(sourceType, variant, hollow)}
+          onClick={onClick}
+          data-testid={testId}
+        >
+          <span className="ds:truncate ds:text-primary-gray ds:group-hover:underline ds:leading-5">{label}</span>
+          <span className="ds:pl-3 ds:text-button-md ds:text-primary-gray ds:leading-5" aria-hidden>
+            {variant === 'selectable' ? <JodAdd size={16} /> : <JodClose size={16} />}
+          </span>
+          {screenReaderTooltip && <span className="ds:sr-only">{screenReaderTooltip}</span>}
+        </button>
       )}
-    </Tooltip>
+    </LazyTooltip>
   );
 };
