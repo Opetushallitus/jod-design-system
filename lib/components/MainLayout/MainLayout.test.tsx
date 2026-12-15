@@ -15,4 +15,13 @@ describe('MainLayout', () => {
     expect(component).toBeInTheDocument();
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it('renders the sidebar navigation when no media query matches', () => {
+    render(
+      <MainLayout breadcrumbComponent={null} navChildren={<a href="/">Side link</a>} testId="layout">
+        <div>Test content</div>
+      </MainLayout>,
+    );
+    expect(screen.getByTestId('layout-sidebar-nav')).toContainElement(screen.getByText('Side link'));
+  });
 });
