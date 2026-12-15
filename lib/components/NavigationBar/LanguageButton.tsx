@@ -1,7 +1,6 @@
 import React, { JSX } from 'react';
 
 import { cx } from '../../cva';
-import { useMediaQueries } from '../../hooks/useMediaQueries';
 import { usePopupMenu } from '../../hooks/usePopupMenu';
 import { JodCaretDown, JodCaretUp, JodLanguage } from '../../icons';
 import { LanguageMenu } from './LanguageMenu';
@@ -37,9 +36,8 @@ export const LanguageButton = ({
   translations,
   testId,
 }: LanguageButtonProps) => {
-  const { md } = useMediaQueries();
   const { isOpen: langMenuOpen, close: closeLanguageMenu, triggerProps, menuProps } = usePopupMenu();
-  const carets = md || !responsive ? <>{langMenuOpen ? <JodCaretUp size={20} /> : <JodCaretDown size={20} />}</> : null;
+  const caretClassName = responsive ? 'ds:hidden ds:md:block' : undefined;
 
   return (
     <div className="ds:relative" data-testid={testId}>
@@ -47,7 +45,7 @@ export const LanguageButton = ({
         {...triggerProps}
         className={cx(
           'ds:flex ds:flex-col ds:justify-center ds:items-center ds:select-none ds:cursor-pointer ds:gap-y-2 ds:gap-x-3 ds:text-primary-gray',
-          (md || !responsive) && 'ds:flex-row',
+          responsive ? 'ds:md:flex-row' : 'ds:flex-row',
         )}
         data-testid={testId ? `${testId}-trigger` : undefined}
       >
@@ -61,7 +59,11 @@ export const LanguageButton = ({
           {translations[language].label}
           {getLanguageOrder(language, translations)}
         </span>
-        {carets}
+        {langMenuOpen ? (
+          <JodCaretUp size={20} className={caretClassName} />
+        ) : (
+          <JodCaretDown size={20} className={caretClassName} />
+        )}
       </button>
       {langMenuOpen && (
         <PopupMenuWrapper menuProps={menuProps} testId={testId ? `${testId}-menu` : undefined}>
