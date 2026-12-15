@@ -2,7 +2,6 @@ import React from 'react';
 
 import { Note } from '../../components/Note';
 import { cx } from '../../cva';
-import { useMediaQueries } from '../../hooks/useMediaQueries';
 import { getAccentBgClassForService, getAccentBorderClassForService, type ServiceVariant } from '../../utils';
 import { LogoIconRgb } from '../Logo/LogoIcon';
 import { LogoRgb } from '../Logo/LogoRgb';
@@ -79,7 +78,6 @@ export const NavigationBar = ({
   translations,
   testId,
 }: NavigationBarProps) => {
-  const { sm, lg, xl } = useMediaQueries();
   const { permanentNotes, temporaryNotes, setTemporaryNotes, permanentNotesHeight, setPermanentNotesRef, isCollapsed } =
     useNoteStack();
 
@@ -132,12 +130,19 @@ export const NavigationBar = ({
                   className="ds:inline-flex ds:select-none ds:items-center ds:p-3"
                   data-testid={testId ? `${testId}-logo` : undefined}
                 >
-                  {sm ? <LogoRgb language={logo.language} size={26} /> : <LogoIconRgb size={39} />}
+                  <span className="ds:flex ds:sm:hidden">
+                    <LogoIconRgb size={39} />
+                  </span>
+                  <span className="ds:hidden ds:sm:flex">
+                    <LogoRgb language={logo.language} size={26} />
+                  </span>
                   <span className="ds:sr-only">{logo.srText}</span>
                 </div>
               </Link>
-              {(lg || xl) && translations.versionLabel && (
-                <div className="ds:text-secondary-gray ds:font-normal ds:ml-2">{translations.versionLabel}</div>
+              {translations.versionLabel && (
+                <div className="ds:hidden ds:lg:block ds:text-secondary-gray ds:font-normal ds:ml-2">
+                  {translations.versionLabel}
+                </div>
               )}
             </div>
           </div>
@@ -163,7 +168,7 @@ export const NavigationBar = ({
           ref={notesRef}
           className={cx(
             'ds:absolute ds:w-full ds:transition-[top] ds-duration-300',
-            isCollapsed ? 'ds:-top-[36px]' : 'ds:top-0',
+            isCollapsed ? 'ds:top-[-36px]' : 'ds:top-0',
           )}
         >
           <div

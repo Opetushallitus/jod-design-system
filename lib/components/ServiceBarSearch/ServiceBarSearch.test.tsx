@@ -4,11 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ServiceBarSearch, type ServiceBarSearchProps } from './ServiceBarSearch';
 
-const mediaQueries = { sm: true };
-vi.mock('../../hooks/useMediaQueries', () => ({
-  useMediaQueries: () => mediaQueries,
-}));
-
 describe('ServiceBarSearch', () => {
   const baseProps: ServiceBarSearchProps = {
     expanded: false,
@@ -21,7 +16,6 @@ describe('ServiceBarSearch', () => {
   };
 
   beforeEach(() => {
-    mediaQueries.sm = true;
     vi.useFakeTimers();
   });
 
@@ -34,23 +28,20 @@ describe('ServiceBarSearch', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('shows the input on desktop', () => {
+  it('renders both the form and the toggle without relying on a media query', () => {
     render(<ServiceBarSearch {...baseProps} />);
     expect(screen.getByRole('searchbox', { name: 'Search' })).toBeInTheDocument();
-    expect(screen.queryByTestId('searchbar-toggle')).not.toBeInTheDocument();
+    expect(screen.getByTestId('searchbar-toggle')).toBeInTheDocument();
   });
 
-  it('shows only the toggle button on mobile when collapsed', () => {
-    mediaQueries.sm = false;
+  it('expands from the toggle button', () => {
     const onExpandedChange = vi.fn();
     render(<ServiceBarSearch {...baseProps} onExpandedChange={onExpandedChange} />);
-    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('searchbar-toggle'));
     expect(onExpandedChange).toHaveBeenCalledWith(true);
   });
 
-  it('shows and focuses the input on mobile when expanded', () => {
-    mediaQueries.sm = false;
+  it('focuses the input when expanded', () => {
     render(<ServiceBarSearch {...baseProps} expanded />);
     expect(screen.getByRole('searchbox')).toHaveFocus();
   });
