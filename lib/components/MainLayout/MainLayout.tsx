@@ -1,5 +1,3 @@
-import { useMediaQueries } from '../../hooks/useMediaQueries';
-
 interface MainLayoutProps {
   children: React.ReactNode;
   navChildren?: React.ReactNode;
@@ -15,7 +13,6 @@ export const MainLayout = ({
   breadcrumbComponent,
   testId,
 }: MainLayoutProps) => {
-  const { lg } = useMediaQueries();
   const getTestId = (suffix: string) => (testId ? `${testId}-${suffix}` : suffix);
 
   return (
@@ -25,9 +22,9 @@ export const MainLayout = ({
     >
       {!hideBreadcrumb && <div className="ds:col-span-3 ds:px-5 ds:sm:px-6">{breadcrumbComponent}</div>}
 
-      {lg && navChildren && (
+      {navChildren && (
         <aside
-          className="ds:order-last ds:col-span-1 ds:mr-5 ds:sm:mr-6 ds:print:hidden"
+          className="ds:order-last ds:col-span-1 ds:mr-5 ds:sm:mr-6 ds:hidden ds:lg:block ds:print:hidden"
           data-testid={getTestId('sidebar')}
         >
           <nav data-testid={getTestId('sidebar-nav')}>{navChildren}</nav>

@@ -8,7 +8,7 @@ exports[`Snapshot > should render with defaults 1`] = `
   <button
     aria-expanded="false"
     aria-haspopup="true"
-    class="ds:flex ds:flex-col ds:justify-center ds:items-center ds:select-none ds:cursor-pointer ds:gap-y-2 ds:gap-x-3 ds:text-primary-gray"
+    class="ds:flex ds:flex-col ds:justify-center ds:items-center ds:select-none ds:cursor-pointer ds:gap-y-2 ds:gap-x-3 ds:text-primary-gray ds:md:flex-row"
     data-testid="language-button-trigger"
   >
     <svg
@@ -54,6 +54,23 @@ exports[`Snapshot > should render with defaults 1`] = `
         </span>
       </div>
     </span>
+    <svg
+      aria-hidden="true"
+      class="ds:hidden ds:md:block"
+      fill="currentColor"
+      focusable="false"
+      height="20"
+      stroke="currentColor"
+      stroke-width="0"
+      viewBox="0 0 24 24"
+      width="20"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 15.6964L6 9.69639L7.4 8.29639L12 12.8964L16.6 8.29639L18 9.69639L12 15.6964Z"
+        fill="currentColor"
+      />
+    </svg>
   </button>
 </div>
 `;
@@ -66,7 +83,7 @@ exports[`Snapshot > should render with menu open (after click) 1`] = `
   <button
     aria-expanded="true"
     aria-haspopup="true"
-    class="ds:flex ds:flex-col ds:justify-center ds:items-center ds:select-none ds:cursor-pointer ds:gap-y-2 ds:gap-x-3 ds:text-primary-gray"
+    class="ds:flex ds:flex-col ds:justify-center ds:items-center ds:select-none ds:cursor-pointer ds:gap-y-2 ds:gap-x-3 ds:text-primary-gray ds:md:flex-row"
     data-testid="language-button-trigger"
   >
     <svg
@@ -112,6 +129,23 @@ exports[`Snapshot > should render with menu open (after click) 1`] = `
         </span>
       </div>
     </span>
+    <svg
+      aria-hidden="true"
+      class="ds:hidden ds:md:block"
+      fill="currentColor"
+      focusable="false"
+      height="20"
+      stroke="currentColor"
+      stroke-width="0"
+      viewBox="0 0 24 24"
+      width="20"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 11.0964L7.4 15.6964L6 14.2964L12 8.29639L18 14.2964L16.6 15.6964L12 11.0964Z"
+        fill="currentColor"
+      />
+    </svg>
   </button>
   <div
     class="ds:z-60 ds:absolute ds:right-0 ds:translate-y-5 ds:md:translate-y-6 ds:md:mt-2"

@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { cx } from '../../cva';
-import { useMediaQueries } from '../../hooks/useMediaQueries';
 import { type ServiceVariant } from '../../utils';
 
 export interface BreadcrumbItem {
@@ -35,7 +34,6 @@ export const Breadcrumb = ({
     'ds:text-primary-3-dark': serviceVariant === 'palveluportaali',
     'ds:text-primary-4-dark': serviceVariant === 'tietopalvelu',
   });
-  const { md } = useMediaQueries();
 
   return (
     <nav
@@ -62,7 +60,7 @@ export const Breadcrumb = ({
                 (isLast || !item.to) && (
                   // On small screens the current page is hidden visually but kept for screen readers.
                   <span
-                    className={md || !isLast ? textColorClass : 'ds:sr-only'}
+                    className={cx(textColorClass, isLast && 'ds:sr-only ds:md:not-sr-only')}
                     aria-current={isLast ? 'page' : undefined}
                   >
                     {item.label}

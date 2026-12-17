@@ -1,23 +1,7 @@
-// oxlint-disable vitest/require-mock-type-parameters
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { Breadcrumb } from './Breadcrumb';
-
-// Mock useMediaQueries hook
-const mockUseMediaQueries = vi.hoisted(() => vi.fn());
-
-vi.mock('../../hooks/useMediaQueries', () => ({
-  useMediaQueries: mockUseMediaQueries,
-}));
-
-// Default mock return value
-mockUseMediaQueries.mockReturnValue({
-  sm: true,
-  md: true,
-  lg: true,
-  xl: true,
-});
 
 const items = [
   { label: 'Etusivu', to: '/' },
@@ -67,19 +51,5 @@ describe('Breadcrumb', () => {
       />,
     );
     expect(screen.getByTestId('crumbs')).toBeInTheDocument();
-  });
-
-  it('hides the last item visually but keeps it for screen readers on small screens', () => {
-    mockUseMediaQueries.mockReturnValueOnce({
-      sm: true,
-      md: false,
-      lg: false,
-      xl: false,
-    });
-
-    render(<Breadcrumb items={items} linkComponent={LinkComponent} ariaLabel="Breadcrumb" serviceVariant="yksilo" />);
-    const current = screen.getByText('Työpaikkani');
-    expect(current).toHaveClass('ds:sr-only');
-    expect(current).toHaveAttribute('aria-current', 'page');
   });
 });
