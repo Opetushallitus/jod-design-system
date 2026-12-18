@@ -63,7 +63,6 @@ export const IconButton = ({
           'ds:bg-secondary-gray ds:text-white': indicative && selected,
           'ds:bg-bg-gray-2': indicative && !selected,
         }),
-        cx({ 'ds:text-inactive-gray': disabled }),
         cx({
           'ds:hover:bg-bg-gray-2': !indicative && !selected,
           [getPressedBgColorClassForService(serviceVariant)]: !indicative && !disabled,

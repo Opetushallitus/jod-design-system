@@ -202,6 +202,26 @@ describe('Datepicker', () => {
     expect(screen.getByRole('button', { name: /Selected\. Choose/ })).toBeInTheDocument();
   });
 
+  it('applies the font size and the text color to the calendar days', async () => {
+    render(
+      <Datepicker
+        label={label}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        translations={translations}
+      />,
+    );
+
+    const user = userEvent.setup();
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Open calendar' }));
+    });
+
+    const selectedDayButton = document.querySelector('button[data-selected]');
+    expect(selectedDayButton).toHaveClass('ds:text-body-md', 'ds:text-primary-gray');
+  });
+
   it('is not marked invalid without an error message', () => {
     render(<Datepicker label={label} value={value} onChange={onChange} translations={translations} testId="dp" />);
     expect(screen.getByTestId('dp-input')).not.toHaveAttribute('aria-invalid', 'true');

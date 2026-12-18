@@ -77,4 +77,10 @@ describe('InputField', () => {
     expect(inputElement).toHaveAttribute('type', 'email');
     expect(inputElement).toHaveAttribute('autocomplete', 'email');
   });
+
+  it('applies the text color and the font size to the input', () => {
+    render(<InputField value="john" onChange={vi.fn()} label={label} />);
+
+    expect(screen.getByRole('textbox', { name: label })).toHaveClass('ds:text-primary-gray', 'ds:text-body-md');
+  });
 });
