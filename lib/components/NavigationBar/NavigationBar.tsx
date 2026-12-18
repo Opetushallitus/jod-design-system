@@ -162,7 +162,7 @@ export const NavigationBar = ({
         <div
           ref={notesRef}
           className={cx(
-            'ds:absolute ds:w-full ds:transition-[top] ds-duration-300',
+            'ds:absolute ds:w-full ds:transition-[top] ds:duration-300',
             isCollapsed ? 'ds:-top-[36px]' : 'ds:top-0',
           )}
         >
