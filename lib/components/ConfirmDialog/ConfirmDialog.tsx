@@ -4,6 +4,7 @@ import React from 'react';
 import { JSX } from 'react/jsx-runtime';
 
 import { useMediaQueries } from '../../hooks/useMediaQueries';
+import { useOnChange } from '../../hooks/useOnChange';
 import { applyReducedMotionPreference } from '../../motion';
 import { type AnimationMode, getModalAnimations, tidyClasses as tc } from '../../utils';
 import { Button } from '../Button/Button';
@@ -63,38 +64,43 @@ export const ConfirmDialog = ({
   const [isOpen, setIsOpen] = React.useState(false);
   const id = React.useId();
   const { sm } = useMediaQueries();
-  const panelRef = React.useRef<HTMLDivElement>(null);
+  const panelRef = React.useRef<HTMLElement | null>(null);
+  // Dialog mounts the panel through a portal a render after opening, so measuring must wait for it to mount
+  const [panelMounted, setPanelMounted] = React.useState(false);
+  const setPanel = React.useCallback((element: HTMLElement | null) => {
+    panelRef.current = element;
+    setPanelMounted(!!element);
+  }, []);
   const [mobileHeight, setMobileHeight] = React.useState<'50dvh' | '90dvh'>('50dvh');
   const [isMeasuring, setIsMeasuring] = React.useState(false);
+  const [measureRequest, setMeasureRequest] = React.useState(0);
 
   const getTestId = (suffix: string) => (testId ? `${testId}-${suffix}` : suffix);
   const contentPadding = 'ds:px-5 ds:sm:px-9';
 
-  // Handle mobile height measurement when modal opens
-  React.useEffect(() => {
-    if (!sm) {
+  // Measure again on mobile when the dialog opens or its content changes, and reset when switching to desktop. Set
+  // while rendering, so that the measuring render replaces the current one instead of following it.
+  useOnChange([isOpen, sm, content, footer], () => {
+    if (!sm && isOpen) {
       setIsMeasuring(true);
-
-      requestAnimationFrame(() => {
-        if (panelRef.current) {
-          const naturalHeight = panelRef.current.scrollHeight;
-          const smallHeightThreshold = window.innerHeight * 0.5;
-
-          const height = naturalHeight > smallHeightThreshold ? '90dvh' : '50dvh';
-          setMobileHeight(height);
-          setIsMeasuring(false);
-        }
-      });
-    }
-  }, [isOpen, sm, content, footer]);
-
-  // Reset state when switching to desktop
-  React.useEffect(() => {
-    if (sm) {
+      setMeasureRequest((count) => count + 1);
+    } else if (sm) {
       setMobileHeight('50dvh');
       setIsMeasuring(false);
     }
-  }, [sm]);
+  });
+
+  // Measure after the DOM has been updated with the measuring classes
+  React.useLayoutEffect(() => {
+    if (isMeasuring && panelRef.current) {
+      const naturalHeight = panelRef.current.scrollHeight;
+      const smallHeightThreshold = window.innerHeight * 0.5;
+
+      const height = naturalHeight > smallHeightThreshold ? '90dvh' : '50dvh';
+      setMobileHeight(height);
+      setIsMeasuring(false);
+    }
+  }, [isMeasuring, panelMounted, measureRequest]);
 
   // Determine panel height classes based on mobile state
   const getPanelHeightClasses = () => {
@@ -134,7 +140,7 @@ export const ConfirmDialog = ({
       <AnimatePresence>
         {isOpen && (
           <Dialog
-            arial-labelledby={`ds-confirm-dialog-title-${id}`}
+            aria-labelledby={`ds-confirm-dialog-title-${id}`}
             id={`ds-confirm-dialog-${id}`}
             open={isOpen}
             onClose={() => {
@@ -158,7 +164,7 @@ export const ConfirmDialog = ({
             <div className="ds:fixed ds:inset-0 ds:flex ds:w-screen ds:sm:py-[96px]">
               <div className="ds:flex ds:w-full ds:items-end ds:sm:items-center ds:justify-center ds:h-full">
                 <DialogPanel
-                  ref={panelRef}
+                  ref={setPanel}
                   id={`ds-confirm-dialog-panel-${id}`}
                   as={motion.div}
                   initial={panelAnimations.initial}
