@@ -33,4 +33,15 @@ describe('Tooltip', () => {
     expect(screen.getByTestId('tc2')).toBeInTheDocument();
     expect(screen.getByTestId('tc2-arrow')).toBeInTheDocument();
   });
+
+  it('applies the font size and the text color to the content', () => {
+    render(
+      <Tooltip open={true}>
+        <TooltipTrigger>Trigger</TooltipTrigger>
+        <TooltipContent>Tip</TooltipContent>
+      </Tooltip>,
+    );
+
+    expect(screen.getByRole('tooltip', { hidden: true })).toHaveClass('ds:text-body-xs', 'ds:text-white');
+  });
 });
